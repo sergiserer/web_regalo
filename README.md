@@ -2,7 +2,7 @@
 
 Lista de deseos navideña: cada regalo con su foto, descripción, precio aproximado y enlace orientativo.
 
-👉 **Ver la web:** https://sergiserer.github.io/web-regalo/
+👉 **Ver la web:** https://sergiserer.github.io/web_regalo/
 
 ## Reglas del juego
 
