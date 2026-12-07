@@ -74,7 +74,14 @@ h1,h2,h3{font-family:"Mountains of Christmas",Georgia,serif;line-height:1.05;tex
 .ribbon{position:absolute;inset:0 auto 0 50%;width:16px;margin-left:-8px;background:var(--green);opacity:.9;height:18px;z-index:2}
 .ribbon::after{content:"";position:absolute;left:50%;top:6px;width:44px;height:24px;margin-left:-22px;border:6px solid var(--green);border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
 .pics{display:flex;gap:6px;background:#fff;height:250px;padding:30px 16px 14px}
-.pics img{flex:1;width:100%;height:100%;object-fit:contain;border-radius:10px}
+.pics img{flex:1;width:100%;height:100%;object-fit:contain;border-radius:10px;cursor:zoom-in;transition:transform .2s}
+.pics img:hover{transform:scale(1.04)}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(20,5,5,.88);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lb.on{display:flex;animation:pop .2s ease-out}
+.lb img{max-width:min(92vw,900px);max-height:84vh;border-radius:16px;background:#fff;padding:12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb button{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:26px;font-weight:900;cursor:pointer}
+.lb p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;margin:0;font-weight:700}
+@keyframes pop{from{opacity:0}}
 .body{padding:18px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1;border-top:4px dotted var(--red)}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .card h3{font-size:32px;color:var(--red)}
@@ -94,6 +101,11 @@ h1,h2,h3{font-family:"Mountains of Christmas",Georgia,serif;line-height:1.05;tex
 <section class="gifts wrap">
   <div class="grid" id="grid"></div>
 </section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button type="button" aria-label="Cerrar">×</button>
+  <img id="lbimg" alt="">
+  <p id="lbcap"></p>
+</div>
 
 <style>
 footer{background:var(--green);color:#fff;text-align:center;padding:36px 16px 44px}
@@ -101,7 +113,7 @@ footer h2{font-size:clamp(30px,4vw,40px)}
 footer p{margin:8px 0 0;opacity:.9}
 </style>
 <footer>
-  <h2>¡Gracias, elfa jefa!</h2>
+  <h2>¡Gracias, pupusa!</h2>
   <p>Firmado: yo. Te quiero.</p>
 </footer>
 
@@ -113,20 +125,20 @@ const gifts=[
   note:"Que no sea muy cara, mi pequeña pupusa, que tienes que ahorrar.",
   links:[["Electrohobby","https://www.electrohobby.es/esp32/448-esp32-devkit.html"],["Amazon","https://www.amazon.es/dp/B0HKSN89M6"]]},
  {name:"Kit de electrónica",img:["kit_electronica/kit_electro.png"],price:"15 – 25 €",tag:["Uno parecido vale",""],
-  desc:"Protoboard, LEDs, resistencias, cables y mil componentes más. El cofre del tesoro de cualquier ingeniero con ganas de quemar algo (sin querer).",
+  desc:"Protoboard, LEDs, resistencias, cables y mil componentes más.",
   note:"Si no está el de la foto, cualquiera con protoboard, fuente de alimentación y bastantes componentes.",
   links:[["Ver en Amazon","https://www.amazon.es/dp/B0BJF6TZJX"]]},
  {name:"Multímetro AstroAI",img:["multimetro_14e/multimetro.png"],price:"≈ 14 €",tag:["¡Este exacto, porfa!","exact"],
-  desc:"Para medir voltajes, corrientes y averiguar por qué no funciona nada. Imprescindible en el taller.",
+  desc:"Para medir voltajes, corrientes y averiguar por qué no funciona nada.",
   note:"Si lo compras, que sea exactamente este. Si el enlace no va, búscalo en Amazon por la foto. ¡Gracias!",
   links:[["Ver en Amazon","https://www.amazon.es/dp/B01ISAMUA6"]]},
  {name:"Pesa rusa de 16 kg",img:["kettlebell/pesa_rusa.png"],price:"35 – 50 €",tag:["Cualquier marca","free"],
   desc:"Una kettlebell para ponerme fuerte. De 16 kg y ya, sin más complicaciones.",
-  note:"Ojo: pesa 16 kilos de verdad. Mejor que te la traigan a casa.",
+  note:"Ojo: pesa 16 kilos de verdad, te pondrias fuerte de traerla",
   links:[["Buscar en Amazon","https://www.amazon.es/s?k=kettlebell+16+kg"],["Buscar en Decathlon","https://www.decathlon.es/es/search?Ntt=kettlebell%2016%20kg"]]},
  {name:"Cantimplora metálica",img:["cantimplora/cantimplora.png"],price:"12 – 25 €",tag:["Cualquiera que cumpla","free"],
-  desc:"No tiene que ser una en concreto: metálica, nada de plástico, y que se pueda beber directamente.",
-  note:"Nada de termo de los de echar el té. Una cantimplora para beber agua como un aventurero.",
+  desc:"No tiene que ser una en concreto: metálica, nada de plástico, y que se pueda beber directamente. que sea guapa masculina eh",
+  note:"Nada de termo de los de echar el té. Una cantimplora para beber agua .",
   links:[["Buscar en Amazon","https://www.amazon.es/s?k=botella+agua+acero+inoxidable"]]},
  {name:"Taza gordi graciosa",img:["tazas/taza_graciosa.jpeg","tazas/taza_guay.jpg"],price:"10 – 30 €",tag:["Tú eliges","free"],
   desc:"Tazas graciosas, gordi graciosas. O chulas, gordi chulas. Rollo cerámica artesana con personalidad, como las de las fotos.",
@@ -146,6 +158,14 @@ document.getElementById("grid").innerHTML=gifts.map(g=>`
    <div class="links">${g.links.map((l,i)=>`<a class="btn ${i?"alt":""}" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join("")}</div>
   </div>
  </article>`).join("");
+const lb=document.getElementById("lb"),lbimg=document.getElementById("lbimg"),lbcap=document.getElementById("lbcap");
+document.getElementById("grid").addEventListener("click",e=>{
+ const im=e.target.closest(".pics img");if(!im)return;
+ lbimg.src=im.src;lbimg.alt=im.alt;lbcap.textContent=im.alt;lb.classList.add("on");
+});
+const close=()=>lb.classList.remove("on");
+lb.addEventListener("click",close);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
  const n=innerWidth<600?18:36;
  for(let i=0;i<n;i++){
