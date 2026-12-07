@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi carta navideña, beibi</title>
+<meta name="claude:search" content="Lista de deseos navideña con tono de humor: tarjetas de regalos con foto, descripción, precio orientativo y enlace para elegir uno por sorpresa. Estilo de carta a Papá Noel en rojo, blanco y verde con nieve cayendo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cariñosa y con guasa, como una carta a Papá Noel escrita con prisa.
+   IDEA: un catálogo de juguetes navideño, cada regalo es una etiqueta colgada del árbol.
+   PICTURE: cabecera roja con nieve cayendo y guirnalda; tarjetas blancas con lazo verde.
+   COLOUR and TYPE: rojo Papá Noel #c8102e, verde abeto #0f6b3a, blanco nieve, oro #f2c14e; Mountains of Christmas + Nunito.
+   LAYOUT: cabecera a todo ancho, reglas del juego, rejilla de tarjetas, pie con firma. */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#0b1f15);--card:light-dark(#ffffff,#13291d);--ink:light-dark(#2b1a12,#f6efe6);--soft:light-dark(#6b5a50,#c9bfb4);--red:#c8102e;--green:light-dark(#0f6b3a,#2fa265);--gold:#f2c14e;--line:light-dark(#efe3d3,#244333)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Mountains of Christmas",Georgia,serif;line-height:1.05;text-wrap:balance;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:radial-gradient(ellipse at 50% 120%,#e8344f 0,var(--red) 45%,#8f0a20 100%);color:#fff;overflow:hidden;padding:clamp(48px,7vw,96px) 0 clamp(70px,9vw,120px);text-align:center}
+.hero h1{font-size:clamp(46px,8vw,88px);text-shadow:0 4px 0 rgba(0,0,0,.18)}
+.hero p{max-width:640px;margin:18px auto 0;font-size:clamp(17px,2.2vw,20px);opacity:.95}
+.hero .sub{display:inline-block;margin-top:22px;background:#fff;color:var(--red);font-weight:900;padding:8px 18px;border-radius:999px;transform:rotate(-2deg);box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.lights{position:absolute;left:0;right:0;top:0;height:40px;display:flex;justify-content:space-around;pointer-events:none}
+.lights i{width:14px;height:22px;border-radius:50% 50% 45% 45%;margin-top:14px;background:var(--gold);box-shadow:0 0 14px var(--gold);animation:blink 1.6s infinite alternate}
+.lights i:nth-child(3n){background:#7ee08a;box-shadow:0 0 14px #7ee08a;animation-delay:.5s}
+.lights i:nth-child(3n+1){background:#fff;box-shadow:0 0 14px #fff;animation-delay:1s}
+.lights::before{content:"";position:absolute;left:0;right:0;top:12px;height:2px;background:#4a0812}
+@keyframes blink{to{opacity:.35}}
+.snow{position:absolute;bottom:-1px;left:0;width:100%;height:60px;display:block}
+.flake{position:fixed;top:-20px;color:#fff;pointer-events:none;z-index:5;text-shadow:0 0 4px rgba(0,0,0,.25);animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+<header class="hero">
+  <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <h1>Mi carta navideña, beibi</h1>
+    <p>Querida pupusa: Aquí tienes mi lista oficial de deseos. Elige uno y yo pondré cara de sorpresa.</p>
+    <span class="sub">Edición especial Navidad 2026</span>
+  </div>
+  <svg class="snow" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q60 5 120 28 T240 26 T360 30 T480 22 T600 30 T720 24 T840 32 T960 22 T1080 30 T1200 26 V60 H0Z" fill="var(--bg)"/></svg>
+</header>
+
+<style>
+.rules{padding:clamp(28px,4vw,48px) 0 8px}
+.rules h2{font-size:clamp(32px,4.5vw,44px);color:var(--green);text-align:center}
+.rlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:22px 0 0;padding:0;list-style:none}
+.rlist li{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:18px 20px}
+.rlist b{display:block;color:var(--red);font-size:18px;margin-bottom:4px}
+</style>
+<section class="rules wrap">
+  <h2>Reglas del juego</h2>
+  <ul class="rlist">
+    <li><b>1. Elige uno o varios, puedes mezclar!!</b>El que más te guste. No me digas cuál, que se pierde la magia.</li>
+    <li><b>2. Los enlaces son orientativos</b>Los precios cambian y los productos desaparecen. Fíjate sobre todo en la foto y en la descripción.</li>
+    <li><b>3. Precios aproximados</b>Son para que te hagas una idea. Si algo se ha disparado de precio, pasa al siguiente.</li>
+    <li><b>4. Cero presión</b>Cualquier cosa que venga de ti ya me hace ilusión, te amo. Pero bueno, la lista está ahí.</li>
+  </ul>
+</section>
+
+<style>
+.gifts{padding:clamp(28px,4vw,48px) 0 clamp(40px,6vw,80px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:26px}
+.card{position:relative;background:var(--card);border-radius:22px;box-shadow:0 10px 30px rgba(80,20,10,.10);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);transition:transform .25s}
+.card:hover{transform:translateY(-4px) rotate(-.4deg)}
+.ribbon{position:absolute;inset:0 auto 0 50%;width:16px;margin-left:-8px;background:var(--green);opacity:.9;height:18px;z-index:2}
+.ribbon::after{content:"";position:absolute;left:50%;top:6px;width:44px;height:24px;margin-left:-22px;border:6px solid var(--green);border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+.pics{display:flex;gap:6px;background:#fff;height:250px;padding:30px 16px 14px}
+.pics img{flex:1;width:100%;height:100%;object-fit:contain;border-radius:10px}
+.body{padding:18px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1;border-top:4px dotted var(--red)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.card h3{font-size:32px;color:var(--red)}
+.price{font-weight:900;color:var(--green);white-space:nowrap;font-size:18px}
+.price small{display:block;font-size:13px;font-weight:700;color:var(--soft);text-align:right}
+.tag{align-self:flex-start;font-size:13px;font-weight:900;padding:4px 12px;border-radius:999px;background:var(--gold);color:#3b2a00}
+.tag.exact{background:var(--red);color:#fff}
+.tag.free{background:var(--green);color:#fff}
+.desc{margin:0}
+.note{margin:0;font-size:15px;color:var(--soft);font-style:italic}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;font-weight:900;text-decoration:none;background:var(--red);color:#fff;box-shadow:0 4px 0 #8f0a20}
+.btn.alt{background:transparent;color:var(--green);border:2px solid var(--green);box-shadow:none}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #8f0a20}
+</style>
+<section class="gifts wrap">
+  <div class="grid" id="grid"></div>
+</section>
+
+<style>
+footer{background:var(--green);color:#fff;text-align:center;padding:36px 16px 44px}
+footer h2{font-size:clamp(30px,4vw,40px)}
+footer p{margin:8px 0 0;opacity:.9}
+</style>
+<footer>
+  <h2>¡Gracias, elfa jefa!</h2>
+  <p>Firmado: yo. Te quiero.</p>
+</footer>
+
+<script>
+{
+const gifts=[
+ {name:"ESP32 DevKit",img:["esp32/esp32.png"],price:"8 – 12 €",tag:["Cualquiera parecido vale",""],
+  desc:"Un microcontrolador con WiFi y Bluetooth para seguir montando cacharros y robots. Pequeñito pero matón.",
+  note:"Que no sea muy cara, mi pequeña pupusa, que tienes que ahorrar.",
+  links:[["Electrohobby","https://www.electrohobby.es/esp32/448-esp32-devkit.html"],["Amazon","https://www.amazon.es/dp/B0HKSN89M6"]]},
+ {name:"Kit de electrónica",img:["kit_electronica/kit_electro.png"],price:"15 – 25 €",tag:["Uno parecido vale",""],
+  desc:"Protoboard, LEDs, resistencias, cables y mil componentes más. El cofre del tesoro de cualquier ingeniero con ganas de quemar algo (sin querer).",
+  note:"Si no está el de la foto, cualquiera con protoboard, fuente de alimentación y bastantes componentes.",
+  links:[["Ver en Amazon","https://www.amazon.es/dp/B0BJF6TZJX"]]},
+ {name:"Multímetro AstroAI",img:["multimetro_14e/multimetro.png"],price:"≈ 14 €",tag:["¡Este exacto, porfa!","exact"],
+  desc:"Para medir voltajes, corrientes y averiguar por qué no funciona nada. Imprescindible en el taller.",
+  note:"Si lo compras, que sea exactamente este. Si el enlace no va, búscalo en Amazon por la foto. ¡Gracias!",
+  links:[["Ver en Amazon","https://www.amazon.es/dp/B01ISAMUA6"]]},
+ {name:"Pesa rusa de 16 kg",img:["kettlebell/pesa_rusa.png"],price:"35 – 50 €",tag:["Cualquier marca","free"],
+  desc:"Una kettlebell para ponerme fuerte. De 16 kg y ya, sin más complicaciones.",
+  note:"Ojo: pesa 16 kilos de verdad. Mejor que te la traigan a casa.",
+  links:[["Buscar en Amazon","https://www.amazon.es/s?k=kettlebell+16+kg"],["Buscar en Decathlon","https://www.decathlon.es/es/search?Ntt=kettlebell%2016%20kg"]]},
+ {name:"Cantimplora metálica",img:["cantimplora/cantimplora.png"],price:"12 – 25 €",tag:["Cualquiera que cumpla","free"],
+  desc:"No tiene que ser una en concreto: metálica, nada de plástico, y que se pueda beber directamente.",
+  note:"Nada de termo de los de echar el té. Una cantimplora para beber agua como un aventurero.",
+  links:[["Buscar en Amazon","https://www.amazon.es/s?k=botella+agua+acero+inoxidable"]]},
+ {name:"Taza gordi graciosa",img:["tazas/taza_graciosa.jpeg","tazas/taza_guay.jpg"],price:"10 – 30 €",tag:["Tú eliges","free"],
+  desc:"Tazas graciosas, gordi graciosas. O chulas, gordi chulas. Rollo cerámica artesana con personalidad, como las de las fotos.",
+  note:"Me conoces y sabes lo que me gusta. Aquí tienes vía libre total.",
+  links:[["Ideas en Etsy","https://www.etsy.com/es/search?q=taza+ceramica+artesanal+graciosa"]]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("grid").innerHTML=gifts.map(g=>`
+ <article class="card">
+  <span class="ribbon" aria-hidden="true"></span>
+  <div class="pics">${g.img.map(s=>`<img src="${esc(s)}" alt="${esc(g.name)}" loading="lazy">`).join("")}</div>
+  <div class="body">
+   <div class="top"><h3>${esc(g.name)}</h3><span class="price">${esc(g.price)}<small>precio aprox.</small></span></div>
+   <span class="tag ${g.tag[1]}">${esc(g.tag[0])}</span>
+   <p class="desc">${esc(g.desc)}</p>
+   <p class="note">${esc(g.note)}</p>
+   <div class="links">${g.links.map((l,i)=>`<a class="btn ${i?"alt":""}" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join("")}</div>
+  </div>
+ </article>`).join("");
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+ const n=innerWidth<600?18:36;
+ for(let i=0;i<n;i++){
+  const f=document.createElement("span");f.className="flake";f.textContent="❄";
+  f.style.left=Math.random()*100+"vw";f.style.fontSize=(10+Math.random()*16)+"px";
+  f.style.opacity=.5+Math.random()*.5;f.style.animationDuration=(8+Math.random()*10)+"s";
+  f.style.animationDelay=(-Math.random()*18)+"s";document.body.appendChild(f);
+ }
+}
+}
+</script>
+</body>
+</html>
